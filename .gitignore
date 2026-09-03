@@ -1,0 +1,11 @@
+.venv/
+models/
+out/
+__pycache__/
+*.pyc
+*.log
+.DS_Store
+._*
+.pk_tmp/
+*.wav
+sample.wav

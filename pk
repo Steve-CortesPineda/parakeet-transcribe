@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# pk — one-command local transcription (activates the venv, runs transcribe.py)
+# Usage: pk <file|dir|URL> [--out DIR] [--v3] [--formats txt,srt,json] [--keep-audio]
+set -euo pipefail
+
+# Resolve symlinks so `pk` works when called via ~/bin/pk
+SOURCE="${BASH_SOURCE[0]}"
+while [ -h "$SOURCE" ]; do
+  DIR="$(cd -P "$(dirname "$SOURCE")" && pwd)"
+  SOURCE="$(readlink "$SOURCE")"
+  [[ $SOURCE != /* ]] && SOURCE="$DIR/$SOURCE"
+done
+HERE="$(cd -P "$(dirname "$SOURCE")" && pwd)"
+
+VENV="$HERE/.venv/bin/python"
+if [ ! -f "$VENV" ]; then
+  echo "error: venv not found at $HERE/.venv" >&2
+  echo "  Run:  python3 -m venv \"$HERE/.venv\" && \"$HERE/.venv/bin/pip\" install -r \"$HERE/requirements.txt\"" >&2
+  exit 1
+fi
+
+exec "$VENV" "$HERE/transcribe.py" "$@"
